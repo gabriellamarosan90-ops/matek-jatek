@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matek Gyorsasági Játék</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f0f8ff; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        button { font-size: 20px; margin: 10px; padding: 10px 20px; cursor: pointer; border-radius: 10px; border: none; background: #4caf50; color: white; }
+        #question { font-size: 24px; font-weight: bold; }
+        #score { color: #2196f3; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Matek Játék</h1>
+        <p id="question">Készen állsz?</p>
+        <input type="number" id="answer" placeholder="Válasz" style="font-size: 20px; width: 80px;">
+        <br>
+        <button onclick="checkAnswer()">Ellenőrzés</button>
+        <p id="feedback"></p>
+        <h2 id="score">Pontszám: 0</h2>
+    </div>
+
+    <script>
+        let score = 0;
+        let currentAns = 0;
+
+        function nextQuestion() {
+            let a = Math.floor(Math.random() * 10) + 1;
+            let b = Math.floor(Math.random() * 10) + 1;
+            currentAns = a + b;
+            document.getElementById('question').innerText = `${a} + ${b} = ?`;
+            document.getElementById('answer').value = '';
+        }
+
+        function checkAnswer() {
+            let userAns = document.getElementById('answer').value;
+            if(userAns == currentAns) {
+                score++;
+                document.getElementById('feedback').innerText = "Helyes! 🎉";
+                document.getElementById('feedback').style.color = "green";
+            } else {
+                document.getElementById('feedback').innerText = "Sajnos nem... ❌";
+                document.getElementById('feedback').style.color = "red";
+            }
+            document.getElementById('score').innerText = `Pontszám: ${score}`;
+            nextQuestion();
+        }
+        nextQuestion();
+    </script>
+</body>
+</html>
